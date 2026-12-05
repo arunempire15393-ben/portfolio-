@@ -111,7 +111,7 @@ export const SCENE_META = {
   about: { bg: 'bg-home', location: 'OCEAN DRIVE', objective: 'LEARN WHO YOU ARE DEALING WITH', dot: [94, 48], route: '28,74 62,48 94,48 112,30' },
   skills: { bg: 'bg-skills', location: 'PORT KELBRAY', objective: 'REVIEW UNLOCKED ABILITIES', dot: [28, 22], route: '28,74 28,48 28,22 62,22' },
   projects: { bg: 'bg-projects', location: 'MARINA BAYFRONT', objective: 'INSPECT THE COMPLETED BUILDS', dot: [108, 26], route: '62,74 62,48 94,48 108,26' },
-  academy: { bg: 'bg-skyline', location: 'CALLE SUNSET', objective: 'TRACE THE ACADEMIC FOUNDATION', dot: [62, 22], route: '28,74 62,74 62,48 62,22' },
+  academy: { bg: 'bg-academy', location: 'CALLE SUNSET', objective: 'TRACE THE ACADEMIC FOUNDATION', dot: [62, 22], route: '28,74 62,74 62,48 62,22' },
   certificates: { bg: 'bg-skyline', location: 'DOWNTOWN', objective: 'REVIEW COURSE & INTERNSHIP CREDENTIALS', dot: [94, 74], route: '28,48 62,48 94,48 94,74' },
   contact: { bg: 'bg-contact', location: 'THE KEYS', objective: 'OPEN A DIRECT LINE OF CONTACT', dot: [114, 74], route: '28,74 62,74 94,74 114,74' },
 };
