@@ -9,6 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/main.css" />
+
+
+  
+  <!-- ADD THIS BLOCK right before </head> -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <!-- Background Art Layers -->
@@ -17,6 +29,7 @@
   <div id="bg-projects" class="bg-layer" style="background-image: url('./assets/images/projects.jpg');"></div>
   <div id="bg-skyline" class="bg-layer" style="background-image: url('./assets/images/skyline.png');"></div>
   <div id="bg-contact" class="bg-layer" style="background-image: url('./assets/images/contact.jpg');"></div>
+  <div id="bg-academy" class="bg-layer" style="background-image: url('./assets/images/academy.png');"></div>
 
   <div class="scrim-left"></div>
   <div class="scanlines"></div>
@@ -181,6 +194,91 @@
     </div>
   </div>
 
+
+  <!-- 3D WALKABLE PORTFOLIO WORLD -->
+<div id="game3d-overlay" aria-label="3D Walkable Portfolio World">
+  <div id="game3d-canvas-wrap"></div>
+
+  <div id="game3d-loader">
+    <div class="text-center max-w-md w-full px-6">
+      <div class="text-[11px] font-extrabold tracking-[0.28em] uppercase text-cyan-300 mb-2">ENTERING 3D PORTFOLIO WORLD</div>
+      <div class="font-display text-5xl text-white tracking-wider">ARUNKUMAR G</div>
+      <div class="font-script text-2xl text-pink-400 -mt-1">Vice City 3D Gallery</div>
+      <div class="mt-7 w-full">
+        <div class="flex justify-between text-[11px] font-bold tracking-widest uppercase text-slate-300 mb-1.5">
+          <span id="g3d-load-text">LOADING OCEAN DRIVE...</span>
+          <span id="g3d-load-pct" class="text-pink-400">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden border border-white/15">
+          <div id="g3d-load-fill" class="h-full w-0 bg-gradient-to-r from-pink-500 via-fuchsia-500 to-cyan-400 transition-all duration-150"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-5">
+    <div class="flex items-start justify-between gap-2 w-full">
+      <button id="g3d-back-btn" type="button" class="pointer-events-auto px-3.5 py-2 rounded-lg bg-slate-950/80 hover:bg-pink-600 border border-white/20 text-xs font-extrabold tracking-widest uppercase text-white shadow-lg transition">← BACK TO MENU</button>
+      <nav class="pointer-events-auto hidden md:flex items-center gap-1 bg-slate-950/80 border border-white/15 rounded-full px-2 py-1.5 backdrop-blur-md">
+        <button type="button" data-g3d-goto="about" class="g3d-nav px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-slate-200 hover:bg-pink-600/80 hover:text-white transition">About</button>
+        <button type="button" data-g3d-goto="academy" class="g3d-nav px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-slate-200 hover:bg-indigo-600/80 hover:text-white transition">Academy</button>
+        <button type="button" data-g3d-goto="certificates" class="g3d-nav px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-slate-200 hover:bg-pink-600/80 hover:text-white transition">Certificates</button>
+        <button type="button" data-g3d-goto="skills" class="g3d-nav px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-slate-200 hover:bg-cyan-600/80 hover:text-white transition">Skills</button>
+        <button type="button" data-g3d-goto="projects" class="g3d-nav px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-slate-200 hover:bg-teal-600/80 hover:text-white transition">Projects</button>
+        <button type="button" data-g3d-goto="contact" class="g3d-nav px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-slate-200 hover:bg-amber-600/80 hover:text-white transition">Contact</button>
+      </nav>
+      <button id="g3d-mic-btn" type="button" class="pointer-events-auto w-10 h-10 rounded-full bg-slate-950/80 hover:bg-pink-600/80 border border-white/20 flex items-center justify-center text-lg shadow-lg transition" title="Toggle Sound (M)">🎙️</button>
+    </div>
+
+    <div class="flex justify-center">
+      <button id="g3d-prompt" type="button" class="pointer-events-auto hidden items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950/90 border-2 border-pink-500 text-xs font-extrabold tracking-widest uppercase text-white shadow-[0_0_24px_rgba(255,46,147,0.55)] hover:bg-pink-600 transition">
+        <span class="px-1.5 py-0.5 rounded bg-pink-500 text-[10px]">E</span>
+        <span id="g3d-prompt-label">OPEN FRAME</span>
+      </button>
+    </div>
+
+    <div class="flex items-end justify-between gap-3 w-full">
+      <div class="flex items-end gap-3">
+        <div class="relative w-28 h-28 rounded-lg bg-slate-950/85 border-2 border-slate-500/60 overflow-hidden shadow-2xl">
+          <canvas id="g3d-radar" width="112" height="112" class="w-full h-full"></canvas>
+          <span class="absolute top-1 left-1.5 text-[9px] font-extrabold text-slate-300 bg-slate-900/80 px-1 rounded">N</span>
+        </div>
+        <div class="hidden sm:block pb-1">
+          <div class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-pink-400">3D CONTROLS</div>
+          <div class="text-xs text-slate-200 font-semibold">WASD / Arrows — Walk • Shift — Sprint</div>
+          <div class="text-xs text-slate-300">Drag Mouse — Look • Click Frame / E — Open</div>
+        </div>
+      </div>
+
+      <div class="pointer-events-auto flex sm:hidden flex-col items-center gap-1">
+        <button type="button" data-g3d-dir="up" class="dpad3d-btn">▲</button>
+        <div class="flex gap-1">
+          <button type="button" data-g3d-dir="left" class="dpad3d-btn">◀</button>
+          <button type="button" data-g3d-dir="down" class="dpad3d-btn">▼</button>
+          <button type="button" data-g3d-dir="right" class="dpad3d-btn">▶</button>
+        </div>
+      </div>
+
+      <div class="hidden sm:block text-right pb-1">
+        <div id="g3d-zone" class="font-display text-lg tracking-widest text-white uppercase">OCEAN DRIVE • VICE CITY</div>
+        <div class="text-[10px] text-slate-400 uppercase tracking-widest">Click any glowing 3D frame to open</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="g3d-modal" class="wheel-backdrop" role="dialog" aria-modal="true" aria-label="3D Frame Details">
+    <div class="w-[92%] max-w-xl max-h-[82vh] flex flex-col rounded-xl bg-slate-950/95 border-2 border-pink-500/60 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div>
+          <div id="g3d-m-kicker" class="text-[10px] font-extrabold tracking-[0.22em] uppercase text-pink-400">SECTION</div>
+          <h3 id="g3d-m-title" class="font-display text-3xl text-white leading-none mt-0.5">TITLE</h3>
+        </div>
+        <button id="g3d-m-close" type="button" class="px-3 py-1.5 rounded bg-white/10 hover:bg-pink-600 text-xs font-bold tracking-widest uppercase text-white transition">ESC ✕</button>
+      </div>
+      <div id="g3d-m-body" class="p-5 overflow-y-auto space-y-3 text-sm text-slate-200"></div>
+    </div>
+  </div>
+</div>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

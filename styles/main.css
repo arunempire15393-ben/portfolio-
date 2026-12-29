@@ -246,3 +246,26 @@ html, body {
     background: linear-gradient(180deg, rgba(6, 7, 16, 0.85) 0%, rgba(6, 7, 16, 0.68) 45%, rgba(6, 7, 16, 0.94) 100%);
   }
 }
+
+#game3d-overlay {
+  position: fixed; inset: 0; z-index: 45; background: #060712;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+#game3d-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+#game3d-canvas-wrap { position: absolute; inset: 0; }
+#game3d-canvas-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
+#game3d-loader {
+  position: absolute; inset: 0; z-index: 55;
+  background: radial-gradient(circle at 70% 30%, rgba(255,46,147,0.28), transparent 50%), #070814;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+#game3d-loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.dpad3d-btn {
+  width: 42px; height: 42px; border-radius: 9px;
+  background: rgba(10,14,28,0.82); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  touch-action: none;
+}
+.dpad3d-btn:active { background: rgba(255,46,147,0.75); }
