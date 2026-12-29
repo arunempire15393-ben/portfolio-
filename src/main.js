@@ -1,4 +1,4 @@
-import { LOADOUT_ITEMS, MENU_ITEMS, PROFILE, PROJECTS, SKILL_CATS } from './data/portfolioData.js';
+ import { LOADOUT_ITEMS, MENU_ITEMS, PROFILE, PROJECTS, SKILL_CATS } from './data/portfolioData.js';
 import { playViceBack, playViceHover, playViceSelect } from './utils/audio.js';
 import { copyText, showActionToast } from './utils/clipboard.js';
 import { updateHudForScreen } from './components/Hud.js';
