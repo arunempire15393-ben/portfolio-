@@ -144,14 +144,25 @@ function renderStage() {
     stage.innerHTML = renderAcademy();
   } else if (state.screen === 'certificates') {
     stage.innerHTML = renderCertificates();
-  } else if (state.screen === 'contact') {
+  }  } else if (state.screen === 'contact') {
     stage.innerHTML = renderContact(state.contactFocusIndex);
     bindContactEvents({
       onCopy: (val, label) => { playViceSelect(state.soundOn); copyText(val, label); },
-      onOpenMessage: openMsgModal,
+      onOpenMessage: () => {
+        playViceSelect(state.soundOn);
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) {
+          window.location.href = `mailto:${PROFILE.email}`;
+        } else {
+          window.open(
+            `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`,
+            '_blank',
+            'noopener,noreferrer'
+          );
+        }
+      },
     });
   }
-}
 
 // Global UI Listeners
 document.getElementById('mic-sound-btn')?.addEventListener('click', toggleSound);
