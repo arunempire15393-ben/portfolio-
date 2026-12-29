@@ -1,4 +1,4 @@
-import { LOADOUT_ITEMS, MENU_ITEMS, PROFILE, PROJECTS, SKILL_CATS } from './data/portfolioData.js';
+ import { LOADOUT_ITEMS, MENU_ITEMS, PROFILE, PROJECTS, SKILL_CATS } from './data/portfolioData.js';
 import { playViceBack, playViceHover, playViceSelect } from './utils/audio.js';
 import { copyText, showActionToast } from './utils/clipboard.js';
 import { updateHudForScreen } from './components/Hud.js';
@@ -12,6 +12,8 @@ import { bindContactEvents, renderContact } from './components/ContactScreen.js'
 import { buildWheel, updateWheelHighlight } from './components/LoadoutWheel.js';
 import { updateExitChoiceUI } from './components/ExitModal.js';
 import { bindMessageModal } from './components/MessageModal.js';
+ 
+import { init3DEvents, is3DWorldOpen, open3DWorld } from './components/World3D.js'; // <-- ADD THIS
 
 const state = {
   screen: 'home',
@@ -30,6 +32,7 @@ const state = {
 };
 
 function navigateTo(screenId, isBack = false) {
+  if (screenId === 'play3d') { open3DWorld(); return; }
   if (screenId === 'loadout') { openWheel(); return; }
   if (screenId === 'exit') { openExitModal(); return; }
   state.screen = screenId;
@@ -143,8 +146,7 @@ function renderStage() {
   } else if (state.screen === 'academy') {
     stage.innerHTML = renderAcademy();
   } else if (state.screen === 'certificates') {
-    stage.innerHTML = renderCertificates();
-  }  } else if (state.screen === 'contact') {
+  } else if (state.screen === 'contact') {
     stage.innerHTML = renderContact(state.contactFocusIndex);
     bindContactEvents({
       onCopy: (val, label) => { playViceSelect(state.soundOn); copyText(val, label); },
@@ -163,7 +165,7 @@ function renderStage() {
       },
     });
   }
-
+}
 // Global UI Listeners
 document.getElementById('mic-sound-btn')?.addEventListener('click', toggleSound);
 document.getElementById('avatar-loadout-btn')?.addEventListener('click', () => (state.wheelOpen ? closeWheel() : openWheel()));
@@ -191,6 +193,7 @@ bindMessageModal({
 
 // Full ↑ ↓ ← → Keyboard Navigation
 document.addEventListener('keydown', (e) => {
+  if (is3DWorldOpen()) return;
   const tag = document.activeElement?.tagName;
   if (state.msgModalOpen) { if (e.key === 'Escape') closeMsgModal(); return; }
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -258,6 +261,6 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('resize', () => {
   if (state.wheelOpen) buildWheel(state.wheelIndex, () => {});
 });
-
+init3DEvents({ getSoundOn: () => state.soundOn, onToggleSound: toggleSound });
 updateHudForScreen('home');
 renderStage();
