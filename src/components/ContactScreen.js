@@ -31,7 +31,7 @@ export function renderContact(focusIndex) {
         </div>
       </div>
 
-      <div class="mt-4">
+     <div class="mt-4">
         <button id="open-msg-btn" type="button" class="${focusIndex === 2 ? 'kbd-ring' : ''} px-5 py-2.5 rounded bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-500 hover:to-fuchsia-500 text-white font-extrabold text-xs tracking-widest uppercase shadow-lg transition">
           SEND MESSAGE ▸
         </button>
